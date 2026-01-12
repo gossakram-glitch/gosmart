@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamTV Pro - Complete IPTV System</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #fff; 
+            background: #0f172a;
+            min-height: 100vh;
+        }
+        
+        /* ===== WHATSAPP BUTTONS ===== */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            left: 40px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp-chat-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .whatsapp-chat-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-support-section {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.1), rgba(18, 140, 126, 0.1));
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .whatsapp-contact-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(30, 41, 59, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #25D366;
+            margin: 15px 0;
+        }
+
+        /* ===== PRICING BADGES ===== */
+        .price-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .dh-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 15px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .dh-symbol {
+            font-size: 1.5rem;
+            color: #94a3b8;
+        }
+        
+        .save-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        /* ===== TABS & SECTIONS ===== */
+        .tab-container {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 10000;
+            background: rgba(30, 41, 59, 0.95);
+            border-radius: 15px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid #334155;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tab-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            background: #334155;
+            border: none;
+            color: #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+        
+        .tab-btn:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .tab-btn.active {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== COMMON COMPONENTS ===== */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .card {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid #334155;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* ===== IMAGE STYLES ===== */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            height: 200px;
+            position: relative;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .channel-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .feature-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .device-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .device-image:hover {
+            transform: scale(1.1);
+        }
+        
+        /* ===== MAIN WEBSITE SECTION ===== */
+        #main-site header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 2px solid #1e293b;
+        }
+        
+        #main-site nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #main-site .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3b82f6;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        #main-site .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #main-site .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* ===== BANK ACCOUNT STYLES ===== */
+        .bank-detail {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        
+        .payment-proof {
+            border: 2px dashed #334155;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .payment-proof:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        /* ===== NEW IMAGE STYLES ===== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #334155;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #3b82f6;
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 15px;
+        }
+
+        .channel-grid img {
+            width: 100%;
+            height: 80px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .channel-grid img:hover {
+            transform: scale(1.1);
+        }
+
+        .device-showcase {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .device-item {
+            text-align: center;
+            width: 150px;
+        }
+
+        .device-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+            transition: all 0.3s;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .device-item img:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 8px 25px rgba(59, 130, 246, 0.4));
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                left: 20px;
+                font-size: 24px;
+            }
+
+            .tab-container {
+                top: auto;
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+            }
+            
+            .tab-buttons {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .tab-btn {
+                min-width: auto;
+                white-space: nowrap;
+            }
+            
+            #main-site .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .device-image {
+                width: 70px;
+                height: 70px;
+                margin: 10px;
+            }
+            
+            .dh-price {
+                font-size: 2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .channel-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 10px;
+            }
+
+            .device-showcase {
+                gap: 15px;
+            }
+
+            .device-item {
+                width: 120px;
+            }
+
+            .device-item img {
+                width: 80px;
+                height: 80px;
+                padding: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+    <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20need%20information%20about%20your%20IPTV%20service." 
+       class="whatsapp-float" 
+       target="_blank"
+       title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== NAVIGATION TABS ===== -->
+    <div class="tab-container">
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showSection('main-site')">
+                <i class="fas fa-globe"></i> Main Website
+            </button>
+            <button class="tab-btn" onclick="showSection('admin-panel')">
+                <i class="fas fa-lock"></i> Admin Panel
+            </button>
+            <button class="tab-btn" onclick="showSection('payment-system')">
+                <i class="fas fa-credit-card"></i> Payment System
+            </button>
+            <button class="tab-btn" onclick="showSection('domain-setup')">
+                <i class="fas fa-server"></i> Domain Setup
+            </button>
+            <button class="tab-btn" onclick="showSection('quick-start')">
+                <i class="fas fa-rocket"></i> Quick Start
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== MAIN WEBSITE SECTION ===== -->
+    <section id="main-site" class="section active">
+        <header>
+            <div class="container">
+                <nav>
+                    <a href="#" class="logo">
+                        <i class="fas fa-tv"></i>
+                        StreamTV Pro
+                    </a>
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <a href="#features" style="color: #cbd5e1; text-decoration: none;">Features</a>
+                        <a href="#channels" style="color: #cbd5e1; text-decoration: none;">Channels</a>
+                        <a href="#pricing" style="color: #cbd5e1; text-decoration: none;">Pricing</a>
+                        <a href="#" onclick="showSection('payment-system')" style="color: #3b82f6; text-decoration: none;">Subscribe</a>
+                        <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20want%20to%20subscribe." 
+                           class="whatsapp-chat-btn" 
+                           target="_blank"
+                           style="font-size: 0.9rem; padding: 10px 20px;">
+                            <i class="fab fa-whatsapp"></i> Chat Now
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <h1>Premium IPTV Streaming</h1>
+                <p style="font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto 40px;">
+                    Watch 8000+ live TV channels, 20,000+ movies & series in HD/4K quality.
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn" onclick="showSection('payment-system')" style="padding: 15px 40px; font-size: 1.1rem;">
+                        Start Free Trial <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20want%20a%20free%20trial." 
+                       class="whatsapp-chat-btn" 
+                       target="_blank"
+                       style="padding: 15px 40px; font-size: 1.1rem;">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Support
+                    </a>
+                </div>
+                
+                <!-- Display Phone Number -->
+                <div style="margin-top: 30px; color: #94a3b8;">
+                    <i class="fas fa-phone-alt"></i> 
+                    WhatsApp Support: 
+                    <a href="https://wa.me/212663114890" 
+                       style="color: #25D366; text-decoration: none; font-weight: bold; margin-left: 10px;">
+                        +212 663 114 890
+                    </a>
+                </div>
+                
+                <!-- Pricing Highlight - 改为3个月 -->
+                <div style="margin-top: 40px; background: rgba(59, 130, 246, 0.1); padding: 20px; border-radius: 15px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <h3 style="color: #e2e8f0; margin-bottom: 15px; text-align: center;">
+                        <i class="fas fa-tags"></i> Special Moroccan Prices
+                    </h3>
+                    <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: #3b82f6;">180 DH</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">3 Months</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: #8b5cf6;">150 DH</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">6 Months</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: #10b981;">300 DH</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">12 Months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Hero Image - 替换为IPTV相关图片 -->
+            <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=1200&h=500&fit=crop&auto=format" 
+                 alt="IPTV Streaming Service" 
+                 class="hero-image">
+
+            <!-- Features Section with Images -->
+            <div class="card" id="features">
+                <h2 style="color: #e2e8f0; margin-bottom: 30px; text-align: center;">Why Choose StreamTV Pro?</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=180&fit=crop&auto=format" 
+                             alt="HD Quality Streaming">
+                        <h3 style="color: #e2e8f0; margin-bottom: 10px;">HD/4K Quality</h3>
+                        <p style="color: #cbd5e1; font-size: 0.9rem;">Crystal clear HD and 4K streaming for the best viewing experience.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=180&fit=crop&auto=format" 
+                             alt="Multiple Devices">
+                        <h3 style="color: #e2e8f0; margin-bottom: 10px;">Multi-Device Support</h3>
+                        <p style="color: #cbd5e1; font-size: 0.9rem;">Watch on Smart TV, Android, iOS, PC, and more devices simultaneously.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=180&fit=crop&auto=format" 
+                             alt="Large Content Library">
+                        <h3 style="color: #e2e8f0; margin-bottom: 10px;">Massive Library</h3>
+                        <p style="color: #cbd5e1; font-size: 0.9rem;">8000+ live channels and 20,000+ movies & series available 24/7.</p>
+                    </div>
+                </div>
+
+                <!-- Popular Channels Grid -->
+                <h3 style="color: #e2e8f0; margin: 50px 0 20px; text-align: center;">Popular Channels</h3>
+                <div class="channel-grid">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Bein_Sports_logo.svg/320px-Bein_Sports_logo.svg.png" alt="beIN Sports">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/CNN_International_logo.svg/320px-CNN_International_logo.svg.png" alt="CNN">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/BBC.svg/320px-BBC.svg.png" alt="BBC">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/National_Geographic_Channel_logo.svg/320px-National_Geographic_Channel_logo.svg.png" alt="National Geographic">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Discovery_Channel_logo.svg/320px-Discovery_Channel_logo.svg.png" alt="Discovery">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Sky_Sports_logo_2019.svg/320px-Sky_Sports_logo_2019.svg.png" alt="Sky Sports">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/ESPN_logo.svg/320px-ESPN_logo.svg.png" alt="ESPN">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/HBO_logo.svg/320px-HBO_logo.svg.png" alt="HBO">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Netflix_logo.svg/320px-Netflix_logo.svg.png" alt="Netflix">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Disney%2B_logo.svg/320px-Disney%2B_logo.svg.png" alt="Disney+">
+                </div>
+            </div>
+
+            <!-- Device Support - 修正图片 -->
+            <div class="card">
+                <h2 style="color: #e2e8f0; margin-bottom: 30px; text-align: center;">Supported Devices</h2>
+                <div class="device-showcase">
+                    <!-- Android TV -->
+                    <div class="device-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Android_robot.svg/872px-Android_robot.svg.png" 
+                             alt="Android TV"
+                             style="background: linear-gradient(135deg, #3DDC84, #34A853);">
+                        <div style="color: #e2e8f0; font-weight: 600;">Android TV</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">TV Box & Android TV</div>
+                    </div>
+                    
+                    <!-- Smart TV -->
+                    <div class="device-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3004/3004451.png" 
+                             alt="Smart TV"
+                             style="background: linear-gradient(135deg, #6366F1, #8B5CF6);">
+                        <div style="color: #e2e8f0; font-weight: 600;">Smart TV</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">Samsung, LG, Sony</div>
+                    </div>
+                    
+                    <!-- iOS -->
+                    <div class="device-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/0/747.png" 
+                             alt="iPhone & iPad"
+                             style="background: linear-gradient(135deg, #000000, #333333);">
+                        <div style="color: #e2e8f0; font-weight: 600;">iOS</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">iPhone & iPad</div>
+                    </div>
+                    
+                    <!-- Android Phone -->
+                    <div class="device-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/226/226269.png" 
+                             alt="Android Phone"
+                             style="background: linear-gradient(135deg, #3DDC84, #34A853);">
+                        <div style="color: #e2e8f0; font-weight: 600;">Android Phone</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">Phones & Tablets</div>
+                    </div>
+                    
+                    <!-- Windows PC -->
+                    <div class="device-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/732/732221.png" 
+                             alt="Windows PC"
+                             style="background: linear-gradient(135deg, #0078D4, #00BCF2);">
+                        <div style="color: #e2e8f0; font-weight: 600;">Windows PC</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">Desktop & Laptop</div>
+                    </div>
+                    
+                    <!-- Mac -->
+                    <div class="device-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2/2235.png" 
+                             alt="Mac"
+                             style="background: linear-gradient(135deg, #000000, #555555);">
+                        <div style="color: #e2e8f0; font-weight: 600;">Mac</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">Mac & MacBook</div>
+                    </div>
+                    
+                    <!-- Amazon Fire Stick -->
+                    <div class="device-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/732/732230.png" 
+                             alt="Amazon Fire Stick"
+                             style="background: linear-gradient(135deg, #FF9900, #FF6600);">
+                        <div style="color: #e2e8f0; font-weight: 600;">Fire Stick</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">Amazon Fire TV</div>
+                    </div>
+                    
+                    <!-- MAG Box -->
+                    <div class="device-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3095/3095110.png" 
+                             alt="MAG Box"
+                             style="background: linear-gradient(135deg, #3B82F6, #1D4ED8);">
+                        <div style="color: #e2e8f0; font-weight: 600;">MAG Box</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem;">Infomir MAG</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Images - 替换为IPTV相关图片 -->
+            <div class="card">
+                <h2 style="color: #e2e8f0; margin-bottom: 30px; text-align: center;">StreamTV Pro in Action</h2>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=200&fit=crop&auto=format" 
+                             alt="IPTV on Multiple Screens">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400&h=200&fit=crop&auto=format" 
+                             alt="Live Sports Streaming">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=200&fit=crop&auto=format" 
+                             alt="Movie Streaming">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop&auto=format" 
+                             alt="TV Channel Streaming">
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Support Section -->
+            <div class="whatsapp-support-section">
+                <div style="margin-bottom: 20px;">
+                    <i class="fab fa-whatsapp" style="font-size: 4rem; color: #25D366; margin-bottom: 15px;"></i>
+                    <h2 style="color: #e2e8f0; margin-bottom: 10px;">24/7 WhatsApp Support</h2>
+                    <p style="color: #94a3b8; max-width: 600px; margin: 0 auto;">
+                        Need help? Contact us directly on WhatsApp for instant support, setup assistance, or billing inquiries.
+                    </p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                    <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20need%20technical%20support." 
+                       class="whatsapp-chat-btn" 
+                       target="_blank"
+                       style="justify-content: center;">
+                        <i class="fas fa-tools"></i> Technical Support
+                    </a>
+                    
+                    <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20have%20a%20billing%20question." 
+                       class="whatsapp-chat-btn" 
+                       target="_blank"
+                       style="justify-content: center;">
+                        <i class="fas fa-dollar-sign"></i> Billing Questions
+                    </a>
+                    
+                    <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20need%20setup%20assistance." 
+                       class="whatsapp-chat-btn" 
+                       target="_blank"
+                       style="justify-content: center;">
+                        <i class="fas fa-cog"></i> Setup Help
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pricing Section - 修改为3个月方案 -->
+            <div class="card" id="pricing">
+                <h2 style="color: #e2e8f0; margin-bottom: 30px; text-align: center;">Choose Your Plan</h2>
+                <p style="color: #94a3b8; text-align: center; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    🇲🇦 Special prices for Moroccan customers. All prices in Moroccan Dirhams (DH)
+                </p>
+                
+                <!-- Pricing Plans with Images -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                    <!-- 3 Months Plan - 180 DH -->
+                    <div style="background: #334155; padding: 25px; border-radius: 15px; text-align: center; position: relative;">
+                        <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400&h=200&fit=crop&auto=format" 
+                             alt="3 Months Plan"
+                             style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="color: #e2e8f0;">3 Months</h3>
+                        <div class="dh-price">
+                            <span class="dh-symbol">DH</span>
+                            <span>180</span>
+                        </div>
+                        <div class="price-badge">Great value</div>
+                        <p style="color: #10b981; font-weight: 600; margin: 10px 0;">Only 60 DH/month</p>
+                        <ul style="text-align: left; margin: 20px 0; list-style: none;">
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> All 8000+ Channels</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 20,000+ VOD Library</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 1 Connection</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> HD/4K Quality</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> All Devices Supported</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 3-Day Catch-Up TV</li>
+                        </ul>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn" onclick="showSection('payment-system')">Select Plan</button>
+                            <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20want%20the%203%20months%20plan%20for%20180%20DH." 
+                               class="whatsapp-chat-btn" 
+                               target="_blank">
+                                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 6 Months Plan - 150 DH -->
+                    <div style="background: linear-gradient(135deg, #334155, #3b82f620); padding: 25px; border-radius: 15px; text-align: center; border: 2px solid #3b82f6; position: relative;">
+                        <div class="save-badge">MOST POPULAR</div>
+                        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=200&fit=crop&auto=format" 
+                             alt="6 Months Plan"
+                             style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="color: #e2e8f0;">6 Months</h3>
+                        <div class="dh-price">
+                            <span class="dh-symbol">DH</span>
+                            <span>150</span>
+                        </div>
+                        <div class="save-badge">Save 30 DH (17% off 3-month plan)</div>
+                        <p style="color: #10b981; font-weight: 600; margin: 10px 0;">Only 25 DH/month</p>
+                        <ul style="text-align: left; margin: 20px 0; list-style: none;">
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> All 8000+ Channels</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 20,000+ VOD Library</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 2 Connections</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 7-Day Catch-Up TV</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> HD/4K Quality</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> All Devices Supported</li>
+                        </ul>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn" onclick="showSection('payment-system')">Select Plan</button>
+                            <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20want%20the%206%20months%20plan%20for%20150%20DH." 
+                               class="whatsapp-chat-btn" 
+                               target="_blank">
+                                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 12 Months Plan - 300 DH -->
+                    <div style="background: #334155; padding: 25px; border-radius: 15px; text-align: center; position: relative;">
+                        <div class="save-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706);">BEST VALUE</div>
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop&auto=format" 
+                             alt="12 Months Plan"
+                             style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="color: #e2e8f0;">12 Months</h3>
+                        <div class="dh-price">
+                            <span class="dh-symbol">DH</span>
+                            <span>300</span>
+                        </div>
+                        <div class="save-badge">Save 420 DH (58% off monthly rate)</div>
+                        <p style="color: #10b981; font-weight: 600; margin: 10px 0;">Only 25 DH/month</p>
+                        <ul style="text-align: left; margin: 20px 0; list-style: none;">
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> All 8000+ Channels</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 20,000+ VOD Library</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 3 Connections</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> 14-Day Catch-Up TV</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> Priority Support</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> HD/4K Quality</li>
+                            <li><i class="fas fa-check" style="color: #10b981;"></i> All Devices Supported</li>
+                        </ul>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn" onclick="showSection('payment-system')">Select Plan</button>
+                            <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20want%20the%2012%20months%20plan%20for%20300%20DH." 
+                               class="whatsapp-chat-btn" 
+                               target="_blank">
+                                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Price Comparison - 更新为3个月方案 -->
+                <div style="margin-top: 50px; background: #0f172a; padding: 25px; border-radius: 15px;">
+                    <h3 style="color: #e2e8f0; margin-bottom: 25px; text-align: center;">
+                        <i class="fas fa-chart-bar"></i> Price Comparison
+                    </h3>
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=300&fit=crop&auto=format" 
+                         alt="Price Comparison Chart"
+                         style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 25px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.2rem; color: #94a3b8; margin-bottom: 10px;">Monthly Cost</div>
+                            <div style="display: flex; justify-content: center; gap: 30px;">
+                                <div>
+                                    <div style="font-size: 1.8rem; font-weight: bold; color: #3b82f6;">60 DH</div>
+                                    <div style="color: #94a3b8; font-size: 0.9rem;">3 Months</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 1.8rem; font-weight: bold; color: #8b5cf6;">25 DH</div>
+                                    <div style="color: #94a3b8; font-size: 0.9rem;">6 Months</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 1.8rem; font-weight: bold; color: #10b981;">25 DH</div>
+                                    <div style="color: #94a3b8; font-size: 0.9rem;">12 Months</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.2rem; color: #94a3b8; margin-bottom: 10px;">Total Savings</div>
+                            <div style="font-size: 1.8rem; font-weight: bold; color: #f59e0b;">Up to 420 DH</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">With 12-month plan</div>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.2rem; color: #94a3b8; margin-bottom: 10px;">Best Deal</div>
+                            <div style="font-size: 1.8rem; font-weight: bold; color: #10b981;">12 Months</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">300 DH total</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="card">
+                <h2 style="color: #e2e8f0; margin-bottom: 30px; text-align: center;">Contact Support</h2>
+                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=800&h=300&fit=crop&auto=format" 
+                     alt="Customer Support"
+                     style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 30px;">
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="whatsapp-contact-card">
+                        <div style="width: 50px; height: 50px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-whatsapp" style="color: white; font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <div style="color: #e2e8f0; font-weight: bold;">WhatsApp Support</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">24/7 Instant messaging</div>
+                            <div style="color: #25D366; font-weight: 600; margin-top: 5px;">+212 663 114 890</div>
+                            <a href="https://wa.me/212663114890" 
+                               style="color: #25D366; text-decoration: none; font-weight: 600; margin-top: 5px; display: inline-block;">
+                                Click to Chat
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="whatsapp-contact-card">
+                        <div style="width: 50px; height: 50px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-envelope" style="color: white; font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <div style="color: #e2e8f0; font-weight: bold;">Email Support</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">gossakram@gmail.com</div>
+                            <a href="mailto:gossakram@gmail.com" 
+                               style="color: #3b82f6; text-decoration: none; font-weight: 600; margin-top: 5px; display: inline-block;">
+                                Send Email
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="whatsapp-contact-card">
+                        <div style="width: 50px; height: 50px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-comments" style="color: white; font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <div style="color: #e2e8f0; font-weight: bold;">Quick Response</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">Typically replies in minutes</div>
+                            <a href="https://wa.me/212663114890?text=Hello%21%20I%20need%20quick%20assistance." 
+                               style="color: #8b5cf6; text-decoration: none; font-weight: 600; margin-top: 5px; display: inline-block;">
+                                Get Quick Help
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAYMENT SYSTEM SECTION ===== -->
+    <section id="payment-system" class="section">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; color: #e2e8f0; text-align: center; margin-top: 50px;">
+                <i class="fas fa-credit-card"></i> Payment System
+            </h1>
+            <p style="color: #94a3b8; text-align: center; margin-bottom: 40px;">Pay securely in Moroccan Dirhams (DH)</p>
+
+            <!-- Price Summary with Image - 更新为3个月方案 -->
+            <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)); 
+                        padding: 25px; border-radius: 15px; margin-bottom: 40px; text-align: center; position: relative; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=200&fit=crop&auto=format" 
+                     alt="Secure Payment"
+                     style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                <h3 style="color: #e2e8f0; margin-bottom: 20px;">
+                    <i class="fas fa-money-bill-wave"></i> Selected Plan Prices
+                </h3>
+                <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #3b82f6;">180 DH</div>
+                        <div style="color: #94a3b8;">3 Months</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #8b5cf6;">150 DH</div>
+                        <div style="color: #94a3b8;">6 Months</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #10b981;">300 DH</div>
+                        <div style="color: #94a3b8;">12 Months</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment WhatsApp Assistance -->
+            <div class="whatsapp-support-section" style="margin-bottom: 40px;">
+                <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=800&h=200&fit=crop&auto=format" 
+                     alt="WhatsApp Support"
+                     style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                <h3 style="color: #e2e8f0; margin-bottom: 15px;">Need Payment Assistance?</h3>
+                <p style="color: #94a3b8; margin-bottom: 20px;">
+                    Our team is available on WhatsApp to help you complete your payment securely in Moroccan Dirhams.
+                </p>
+                <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20need%20help%20with%20payment%20in%20DH." 
+                   class="whatsapp-chat-btn" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i> Get Payment Help
+                </a>
+            </div>
+
+            <!-- Payment Methods Cards with Images -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0;">
+                <!-- Bank Transfer -->
+                <div class="card" style="text-align: center; position: relative;">
+                    <img src="https://images.unsplash.com/photo-1579621970795-87facc2f976d?w=400&h=200&fit=crop&auto=format" 
+                         alt="Bank Transfer"
+                         style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                    <h3 style="color: #e2e8f0; margin-bottom: 15px;">Bank Transfer (DH)</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 25px;">Direct bank transfer in Moroccan Dirhams</p>
+                    <button class="btn" onclick="showBankDetails()">View Bank Details</button>
+                </div>
+
+                <!-- Cash Payment -->
+                <div class="card" style="text-align: center; position: relative;">
+                    <img src="https://images.unsplash.com/photo-1550565360-6984c92dd2c9?w=400&h=200&fit=crop&auto=format" 
+                         alt="Cash Payment"
+                         style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                    <h3 style="color: #e2e8f0; margin-bottom: 15px;">Cash Payment</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 25px;">Pay cash via Western Union or MoneyGram</p>
+                    <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20want%20to%20pay%20with%20cash." 
+                       class="whatsapp-chat-btn" 
+                       target="_blank">
+                        <i class="fab fa-whatsapp"></i> Arrange Cash Payment
+                    </a>
+                </div>
+
+                <!-- Credit Card -->
+                <div class="card" style="text-align: center; position: relative;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=200&fit=crop&auto=format" 
+                         alt="Credit Card"
+                         style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                    <h3 style="color: #e2e8f0; margin-bottom: 15px;">Credit/Debit Card</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 25px;">Pay instantly with Visa or MasterCard</p>
+                    <button class="btn" onclick="processCardPayment()">Pay with Card</button>
+                </div>
+            </div>
+
+            <!-- ✅ YOUR BANK ACCOUNT DETAILS INSERTED HERE ✅ -->
+            <div class="card" id="bankDetailsSection" style="margin: 40px auto; max-width: 800px; display: none;">
+                <h2 style="color: #e2e8f0; margin-bottom: 25px; text-align: center;">
+                    <i class="fas fa-university"></i> Bank Transfer in Moroccan Dirhams (DH)
+                </h2>
+                
+                <img src="https://images.unsplash.com/photo-1621550170266-5b9f4ff2c08f?w=800&h=200&fit=crop&auto=format" 
+                     alt="CIH Bank"
+                     style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 30px;">
+                
+                <div style="background: #0f172a; padding: 30px; border-radius: 15px; margin: 20px 0;">
+                    <h3 style="color: #3b82f6; margin-bottom: 20px; text-align: center;">Bank Account Details - CIH Bank</h3>
+                    
+                    <!-- Price Selection - 更新为3个月方案 -->
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="color: #e2e8f0; margin-bottom: 15px;">Select Your Plan:</h4>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button class="btn" onclick="selectPlan('3months', 180)" style="padding: 10px 20px;">3 Months - 180 DH</button>
+                            <button class="btn" onclick="selectPlan('6months', 150)" style="padding: 10px 20px; background: linear-gradient(135deg, #8b5cf6, #7c3aed);">6 Months - 150 DH</button>
+                            <button class="btn" onclick="selectPlan('12months', 300)" style="padding: 10px 20px; background: linear-gradient(135deg, #10b981, #059669);">12 Months - 300 DH</button>
+                        </div>
+                        <div id="selectedPlanInfo" style="margin-top: 15px; padding: 15px; background: rgba(59, 130, 246, 0.1); border-radius: 10px; display: none;">
+                            <div style="color: #e2e8f0; font-weight: bold;">Selected: <span id="planName"></span></div>
+                            <div style="color: #3b82f6; font-size: 1.2rem; font-weight: bold;">Amount to Pay: <span id="planAmount"></span> DH</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; gap: 15px; margin: 25px 0;">
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">Bank Name:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">CIH Bank</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">Account Holder:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">Akram Gzoumi</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">Account Number:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">230 010 864 063 821 102 140 013</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">SWIFT Code:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">CIHMAMC</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">IBAN:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">MA64 2300 1086 4063 8211 0214 0013</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">Currency:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">Moroccan Dirhams (DH)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">Bank Address:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">LOT ZAITOUN, NUMA35 TIKOUINE AGADIR</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #cbd5e1; font-weight: 500;">Bank Phone:</span>
+                                <span style="color: #e2e8f0; font-weight: bold;">+212 522 479 163</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #1e293b; padding: 20px; border-radius: 10px; margin: 25px 0;">
+                        <h4 style="color: #f59e0b; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-exclamation-circle"></i> Important Instructions:
+                        </h4>
+                        <ul style="color: #cbd5e1; padding-left: 20px; line-height: 1.8;">
+                            <li>Transfer amount in <strong>Moroccan Dirhams (DH)</strong></li>
+                            <li>Use your <strong>Order ID</strong> as payment reference</li>
+                            <li>Send payment confirmation to: 
+                                <strong>gossakram@gmail.com</strong> OR 
+                                <a href="https://wa.me/212663114890?text=Payment%20Confirmation%20for%20StreamTV%20Pro" 
+                                   style="color: #25D366; text-decoration: none; font-weight: bold;">WhatsApp</a>
+                            </li>
+                            <li>Account activation within <strong>24 hours</strong> of payment</li>
+                            <li>Keep your payment receipt for verification</li>
+                        </ul>
+                    </div>
+
+                    <!-- WhatsApp Payment Confirmation -->
+                    <div style="background: rgba(37, 211, 102, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0; text-align: center;">
+                        <h4 style="color: #e2e8f0; margin-bottom: 15px;">
+                            <i class="fab fa-whatsapp" style="color: #25D366;"></i> Send Payment Proof via WhatsApp
+                        </h4>
+                        <p style="color: #94a3b8; margin-bottom: 20px;">
+                            Faster verification! Send your payment receipt directly on WhatsApp for instant processing.
+                        </p>
+                        <a href="https://wa.me/212663114890?text=Payment%20Proof%20for%20StreamTV%20Pro%20Subscription%20in%20DH" 
+                           class="whatsapp-chat-btn" 
+                           target="_blank">
+                            <i class="fab fa-whatsapp"></i> Send Payment Proof
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Bank Payment Form -->
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #e2e8f0; margin-bottom: 20px; text-align: center;">Submit Payment Proof</h3>
+                    
+                    <div class="payment-proof">
+                        <div style="margin-bottom: 20px;">
+                            <i class="fas fa-file-upload" style="font-size: 3rem; color: #3b82f6; margin-bottom: 15px;"></i>
+                            <h4 style="color: #e2e8f0; margin-bottom: 10px;">Upload Payment Receipt</h4>
+                            <p style="color: #94a3b8;">Upload screenshot or scan of your bank transfer receipt</p>
+                        </div>
+                        
+                        <div style="display: grid; gap: 15px;">
+                            <input type="text" id="orderId" placeholder="Your Order ID" 
+                                   style="width: 100%; padding: 12px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; color: white;">
+                            
+                            <div>
+                                <label style="color: #cbd5e1; display: block; margin-bottom: 10px;">
+                                    <i class="fas fa-tag"></i> Selected Plan
+                                </label>
+                                <select id="planSelect" style="width: 100%; padding: 12px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; color: white;">
+                                    <option value="">Select your plan</option>
+                                    <option value="180">3 Months - 180 DH</option>
+                                    <option value="150">6 Months - 150 DH</option>
+                                    <option value="300">12 Months - 300 DH</option>
+                                </select>
+                            </div>
+                            
+                            <input type="text" id="transactionRef" placeholder="Transaction Reference Number" 
+                                   style="width: 100%; padding: 12px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; color: white;">
+                            
+                            <input type="email" id="payerEmail" placeholder="Your Email for Confirmation" 
+                                   style="width: 100%; padding: 12px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; color: white;">
+                            
+                            <div>
+                                <label style="color: #cbd5e1; display: block; margin-bottom: 10px;">
+                                    <i class="fas fa-paperclip"></i> Upload Payment Receipt (JPG, PNG, PDF)
+                                </label>
+                                <input type="file" id="receiptFile" 
+                                       style="width: 100%; padding: 10px; background: #0f172a; border: 1px dashed #334155; border-radius: 8px; color: #94a3b8;">
+                            </div>
+                            
+                            <button class="btn" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 15px;"
+                                    onclick="submitBankPayment()">
+                                <i class="fas fa-paper-plane"></i> Submit Payment Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DOMAIN SETUP SECTION ===== -->
+    <section id="domain-setup" class="section">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; color: #e2e8f0; text-align: center; margin-top: 50px;">
+                <i class="fas fa-server"></i> Domain Setup
+            </h1>
+            <p style="color: #94a3b8; text-align: center; margin-bottom: 40px;">Configure your custom domain for IPTV service</p>
+            
+            <!-- Technical Support WhatsApp -->
+            <div style="background: linear-gradient(135deg, rgba(37, 211, 102, 0.1), rgba(18, 140, 126, 0.1)); 
+                        padding: 20px; border-radius: 10px; margin: 20px 0; text-align: center;">
+                <h3 style="color: #e2e8f0; margin-bottom: 15px;">
+                    <i class="fab fa-whatsapp" style="color: #25D366;"></i> Technical Support via WhatsApp
+                </h3>
+                <p style="color: #94a3b8; margin-bottom: 20px;">
+                    Need help with domain setup? Our technical team is available on WhatsApp.
+                </p>
+                <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20need%20help%20with%20domain%20setup." 
+                   class="whatsapp-chat-btn" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i> Get Technical Support
+                </a>
+            </div>
+            
+            <div class="card">
+                <h2 style="color: #e2e8f0; margin-bottom: 25px;">Domain Configuration</h2>
+                <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c0?w=800&h=300&fit=crop&auto=format" 
+                     alt="Domain Setup"
+                     style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 25px;">
+                <div style="background: #0f172a; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: #3b82f6; margin-bottom: 15px;">DNS Settings:</h3>
+                    <div style="display: grid; gap: 10px;">
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: #1e293b; border-radius: 5px;">
+                            <span style="color: #cbd5e1;">Type:</span>
+                            <span style="color: #e2e8f0; font-family: monospace;">A Record</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: #1e293b; border-radius: 5px;">
+                            <span style="color: #cbd5e1;">Name/Host:</span>
+                            <span style="color: #e2e8f0; font-family: monospace;">@ or yourdomain.com</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: #1e293b; border-radius: 5px;">
+                            <span style="color: #cbd5e1;">Value/Points to:</span>
+                            <span style="color: #e2e8f0; font-family: monospace;">192.168.1.100</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: #1e293b; border-radius: 5px;">
+                            <span style="color: #cbd5e1;">TTL:</span>
+                            <span style="color: #e2e8f0; font-family: monospace;">3600</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" style="width: 100%; padding: 15px;">Save DNS Configuration</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUICK START SECTION ===== -->
+    <section id="quick-start" class="section">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; color: #e2e8f0; text-align: center; margin-top: 50px;">
+                <i class="fas fa-rocket"></i> Quick Start Guide
+            </h1>
+            <p style="color: #94a3b8; text-align: center; margin-bottom: 40px;">Get started with StreamTV Pro in minutes</p>
+            
+            <!-- WhatsApp Setup Assistance -->
+            <div class="whatsapp-support-section" style="margin-bottom: 30px;">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=200&fit=crop&auto=format" 
+                     alt="Quick Setup"
+                     style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                <h3 style="color: #e2e8f0; margin-bottom: 15px;">
+                    <i class="fab fa-whatsapp" style="color: #25D366;"></i> Setup Assistance Available
+                </h3>
+                <p style="color: #94a3b8; margin-bottom: 20px;">
+                    Stuck on any step? Our support team can guide you through the setup process via WhatsApp.
+                </p>
+                <a href="https://wa.me/212663114890?text=Hello%20StreamTV%20Pro%21%20I%20need%20setup%20assistance." 
+                   class="whatsapp-chat-btn" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i> Get Setup Help
+                </a>
+            </div>
+            
+            <div class="card">
+                <h2 style="color: #e2e8f0; margin-bottom: 25px;">Setup Steps</h2>
+                <div style="display: grid; gap: 20px;">
+                    <div style="display: flex; align-items: start; gap: 15px; padding: 20px; background: #0f172a; border-radius: 10px;">
+                        <div style="width: 40px; height: 40px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span style="color: white; font-weight: bold;">1</span>
+                        </div>
+                        <div>
+                            <h3 style="color: #e2e8f0; margin-bottom: 5px;">Choose Plan & Pay</h3>
+                            <p style="color: #cbd5e1;">Select your plan (180 DH, 150 DH, or 300 DH) and complete payment</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: start; gap: 15px; padding: 20px; background: #0f172a; border-radius: 10px;">
+                        <div style="width: 40px; height: 40px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span style="color: white; font-weight: bold;">2</span>
+                        </div>
+                        <div>
+                            <h3 style="color: #e2e8f0; margin-bottom: 5px;">Receive Credentials</h3>
+                            <p style="color: #cbd5e1;">Get your login details via email or WhatsApp within 24 hours</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: start; gap: 15px; padding: 20px; background: #0f172a; border-radius: 10px;">
+                        <div style="width: 40px; height: 40px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span style="color: white; font-weight: bold;">3</span>
+                        </div>
+                        <div>
+                            <h3 style="color: #e2e8f0; margin-bottom: 5px;">Download App</h3>
+                            <p style="color: #cbd5e1;">Install IPTV app on your preferred device (Android, iOS, Smart TV, etc.)</p>
+                            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=200&fit=crop&auto=format" 
+                                 alt="Download App"
+                                 style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-top: 10px;">
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: start; gap: 15px; padding: 20px; background: #0f172a; border-radius: 10px;">
+                        <div style="width: 40px; height: 40px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span style="color: white; font-weight: bold;">4</span>
+                        </div>
+                        <div>
+                            <h3 style="color: #e2e8f0; margin-bottom: 5px;">Start Streaming</h3>
+                            <p style="color: #cbd5e1;">Enter your credentials and enjoy 8000+ channels and 20,000+ VOD</p>
+                            <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=400&h=200&fit=crop&auto=format" 
+                                 alt="Start Streaming"
+                                 style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-top: 10px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== WHATSAPP FUNCTIONS =====
+        // ✅ YOUR WHATSAPP NUMBER ADDED
+        const YOUR_WHATSAPP_NUMBER = "212663114890";
+        const YOUR_PHONE_DISPLAY = "+212 663 114 890";
+        
+        function openWhatsApp(message) {
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ===== PRICING FUNCTIONS =====
+        let selectedPlan = '';
+        let selectedAmount = 0;
+        
+        function selectPlan(plan, amount) {
+            selectedPlan = plan;
+            selectedAmount = amount;
+            
+            const planNames = {
+                '3months': '3 Months - 180 DH',
+                '6months': '6 Months - 150 DH',
+                '12months': '12 Months - 300 DH'
+            };
+            
+            document.getElementById('planName').textContent = planNames[plan];
+            document.getElementById('planAmount').textContent = amount;
+            document.getElementById('selectedPlanInfo').style.display = 'block';
+            
+            // Auto-fill the form dropdown
+            document.getElementById('planSelect').value = amount;
+            
+            alert(`✅ Plan selected: ${planNames[plan]}\n💰 Amount: ${amount} DH\n\nPlease transfer exactly ${amount} DH to the bank account below.`);
+        }
+        
+        function whatsAppOrder(plan, amount) {
+            const messages = {
+                '3months': `Hello StreamTV Pro! I want the 3 months plan for ${amount} DH.`,
+                '6months': `Hello StreamTV Pro! I want the 6 months plan for ${amount} DH.`,
+                '12months': `Hello StreamTV Pro! I want the 12 months plan for ${amount} DH.`
+            };
+            
+            openWhatsApp(messages[plan] || `Hello StreamTV Pro! I want information about your ${amount} DH plan.`);
+        }
+
+        // ===== TAB NAVIGATION =====
+        function showSection(sectionId) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected section
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Hide bank details when leaving payment section
+            if (sectionId !== 'payment-system') {
+                document.getElementById('bankDetailsSection').style.display = 'none';
+                document.getElementById('selectedPlanInfo').style.display = 'none';
+            }
+        }
+        
+        // ===== PAYMENT FUNCTIONS =====
+        function showBankDetails() {
+            const bankSection = document.getElementById('bankDetailsSection');
+            bankSection.style.display = 'block';
+            bankSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function submitBankPayment() {
+            const orderId = document.getElementById('orderId').value;
+            const email = document.getElementById('payerEmail').value;
+            const planSelect = document.getElementById('planSelect').value;
+            
+            if (!orderId || !email || !planSelect) {
+                alert("❌ Please fill in all required fields: Order ID, Email, and Plan Selection");
+                return;
+            }
+            
+            const planNames = {
+                '180': '3 Months - 180 DH',
+                '150': '6 Months - 150 DH',
+                '300': '12 Months - 300 DH'
+            };
+            
+            const fileInput = document.getElementById('receiptFile');
+            const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : 'No file uploaded';
+            
+            alert(`✅ Bank payment details submitted!\n\nOrder ID: ${orderId}\nEmail: ${email}\nPlan: ${planNames[planSelect]}\nReceipt: ${fileName}\n\nOur team will verify your payment within 24 hours and contact you.`);
+            
+            // Option to send via WhatsApp
+            const sendWhatsApp = confirm("Would you like to also send this information via WhatsApp for faster processing?");
+            if (sendWhatsApp) {
+                const whatsappMessage = `Payment Confirmation\nOrder ID: ${orderId}\nEmail: ${email}\nPlan: ${planNames[planSelect]}\nAmount: ${planSelect} DH\nPayment method: Bank Transfer`;
+                openWhatsApp(whatsappMessage);
+            }
+            
+            // Reset form
+            document.getElementById('orderId').value = '';
+            document.getElementById('transactionRef').value = '';
+            document.getElementById('payerEmail').value = '';
+            document.getElementById('planSelect').value = '';
+            document.getElementById('receiptFile').value = '';
+            document.getElementById('selectedPlanInfo').style.display = 'none';
+        }
+        
+        function processCardPayment() {
+            alert("💳 Card payment processing would be integrated with Stripe/PayPal in production.\n\nFor now, please use bank transfer or contact us via WhatsApp for card payment options.");
+        }
+        
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log(`
+            ============================================
+            STREAMTV PRO - MOROCCAN PRICING UPDATED
+            ============================================
+            ✅ WhatsApp Number: ${YOUR_WHATSAPP_NUMBER}
+            ✅ Phone Display: ${YOUR_PHONE_DISPLAY}
+            
+            UPDATED PRICING (Moroccan Dirhams):
+            1️⃣ 3 Months: 180 DH (60 DH/month)
+            2️⃣ 6 Months: 150 DH (25 DH/month - Save 30 DH)
+            3️⃣ 12 Months: 300 DH (25 DH/month - Save 420 DH)
+            
+            CALCULATIONS:
+            • 3 Months: 180 DH total = 60 DH/month
+            • 6 Months: 150 DH total = 25 DH/month (Save 30 DH vs 3-month plan)
+            • 12 Months: 300 DH total = 25 DH/month (Save 420 DH vs monthly rate)
+            
+            BEST DEAL: 12 Months (300 DH) - Same monthly cost as 6 Months!
+            ============================================
+            `);
+        });
+    </script>
+</body>
+</html>
